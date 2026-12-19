@@ -1,6 +1,16 @@
 # Desktop acceptance checklist
 
-These are expected results derived from the committed CSV, embedded model and interaction definitions. Power BI Desktop execution, visual rendering and PBIX export are pending. Record the Desktop version, commit, observed values, and pass or fail for each step.
+## Desktop verification on 20 December 2026
+
+Power BI Desktop 2.161.851.0 · source `8dcd6ba` · refreshed embedded snapshot
+
+All five observations loaded. Selecting the Auckland bar filtered the trend and table to one point in 2023 (NZ$540 weekly rent, NZ$116,800 annual income, 24.0%). Clearing the selection restored all five rows.
+
+Saved as [NZ Rental Affordability.pbix](NZ%20Rental%20Affordability.pbix) after clearing selections. The standalone PBIX reopened in Desktop with the default data visible before any manual refresh. The archive passed its integrity check and contains a data model and 7 visual definitions.
+
+SHA-256: `7af17678c250c9b19e321101132ab0fbc1704fee62cd7c2d7e56be7a9d7a20a5`
+
+The remaining steps below are repeatable acceptance criteria. Only the observations above are recorded as tested.
 
 ## Expected observations
 

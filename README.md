@@ -1,5 +1,7 @@
 # New Zealand rental affordability
 
+[Download the Power BI report](powerbi/NZ%20Rental%20Affordability.pbix) · [Desktop checks and expected results](powerbi/QA.md)
+
 Compare annualised median weekly rent with median annual household income. The benchmark covers New Zealand nationally at the 2013, 2018 and 2023 censuses and compares Auckland and Wellington regional council areas in 2023. The policy brief explains the findings and limitations.
 
 ## Reproduce
