@@ -1,40 +1,58 @@
 # New Zealand rental affordability
 
-[Download the Power BI report](powerbi/NZ%20Rental%20Affordability.pbix) · [Desktop checks and expected results](powerbi/QA.md)
+A reproducible census benchmark for housing analysts. Compare what renting households paid with what households across all tenures earned, using Stats NZ data for New Zealand in 2013, 2018 and 2023 and for Auckland and Wellington in 2023.
 
-Compare annualised median weekly rent with median annual household income. The benchmark covers New Zealand nationally at the 2013, 2018 and 2023 censuses and compares Auckland and Wellington regional council areas in 2023. The policy brief explains the findings and limitations.
+[Download the Power BI report (.pbix)](powerbi/NZ%20Rental%20Affordability.pbix) · [Open the editable project (.pbip)](powerbi/NZ%20Rental%20Affordability.pbip) · [Desktop QA and acceptance evidence](powerbi/QA.md)
 
-## Reproduce
+<!-- DASHBOARD -->
 
-Python 3.11+ with SQLite 3.37+ and base R 4.4 are sufficient. Run commands from the repository root.
+## Findings
 
-1. Create two local JSON files named `rent.json` and `income.json` in a directory outside this repository. Each is an array of objects with `geo`, `year` and `nzd` keys. Use the source releases and values below.
-2. Run `python build.py /path/to/local-input /path/to/results`.
-3. Run `Rscript analyse.R /path/to/results`. On Windows use the full Rscript path if needed.
+- **The national benchmark rose from 22.8% in 2013 to 24.1% in 2023.** Between 2018 and 2023, median weekly rent rose 32.4% and median annual household income rose 28.1%. The benchmark increased by 0.77 percentage points.
+- **Auckland and Wellington both had higher median rents than the national figure in 2023.** Auckland's benchmark was 24.0% at NZ$540 per week, and Wellington's was 22.7% at NZ$500. Their higher household income medians help explain why their ratios were similar to or below the national 24.1%.
 
-| Geography key | Census year | Weekly rent NZD | Annual household income NZD |
+Use the benchmark to decide where to investigate renter affordability. To target support, measure rent and disposable income for the same renter households and examine how burden varies by income group. [Policy brief](POLICY-BRIEF.md) · [Business recommendations](docs/business-recommendations.md) · [Interview walkthrough](docs/interview-guide.md)
+
+## Explore the report
+
+Open the PBIX in Power BI Desktop. Select a census year or geography, then click a point or bar to cross-filter the comparison and detail views. Clear selections to restore all five observations. The model embeds the published aggregates and can refresh without a file path or credentials. The editable PBIP and its companion folders are also available. [Report guide](powerbi/README.md) · [Static preview](results/preview.svg)
+
+## Reproduce the analysis
+
+Use Python 3.11+ with SQLite 3.37+ and base R 4.4. From the repository root, build the results from local inputs.
+
+1. Create `rent.json` and `income.json` in a local directory outside the repository. Each file contains a JSON array of records with `geo`, `year` and `nzd`. Use the values below, with weekly rent in the rent file and annual household income in the income file.
+2. Run the commands below, replacing `local-input` with your local input directory. On Windows, use the full `Rscript.exe` path if it is outside your PATH.
+
+```sh
+python build.py /path/to/local-input results
+Rscript analyse.R results
+python -B -m unittest discover -s tests
+python powerbi/sync_snapshot.py --check
+```
+
+SQLite enforces unique geography-year keys and positive values. The Python build rejects unmatched keys and exports [CSV](results/affordability.csv) and [JSON](results/affordability.json). R independently checks the ratio, computes [changes in percentage points](results/changes.csv) and draws the static preview. Tests use synthetic records. The report and results use published aggregates. Rebuild the embedded Power BI snapshot after source updates. [Snapshot update instructions](powerbi/README.md#update-the-embedded-data)
+
+| Geography key | Census year | Weekly rent (NZ$) | Annual household income (NZ$) |
 |---|---:|---:|---:|
-| NZ | 2013 | 280 | 63800 |
-| NZ | 2018 | 340 | 75700 |
-| NZ | 2023 | 450 | 97000 |
-| Auckland | 2023 | 540 | 116800 |
-| Wellington | 2023 | 500 | 114500 |
+| NZ | 2013 | 280 | 63,800 |
+| NZ | 2018 | 340 | 75,700 |
+| NZ | 2023 | 450 | 97,000 |
+| Auckland | 2023 | 540 | 116,800 |
+| Wellington | 2023 | 500 | 114,500 |
 
-Sources are Stats NZ's [census housing release](https://www.stats.govt.nz/information-releases/2023-census-population-dwelling-and-housing-highlights/) and [census household release](https://www.stats.govt.nz/information-releases/2023-census-household-family-and-extended-family-highlights/). Stats NZ content is generally available under [CC BY 4.0](https://www.stats.govt.nz/copyright/). Attribute Stats NZ and identify derived calculations separately.
+## Sources and indicator definitions
 
-## Indicators
+The inputs are published Stats NZ census medians. Stats NZ content is generally available under CC BY 4.0. Attribute Stats NZ and identify the derived calculations when reusing these results. [Census housing release](https://www.stats.govt.nz/information-releases/2023-census-population-dwelling-and-housing-highlights/) · [Census household release](https://www.stats.govt.nz/information-releases/2023-census-household-family-and-extended-family-highlights/) · [Stats NZ copyright](https://www.stats.govt.nz/copyright/)
 
 | Field | Definition |
 |---|---|
-| geo | Stable geography key shared by both input series |
-| year | Census year for both inputs |
-| weekly_rent_nzd | Median weekly rent for renting households, nominal NZD |
-| annual_income_nzd | Median annual total household income, nominal NZD |
-| rent_income_ratio | Weekly rent × 52 ÷ annual household income |
-| change_pp | Difference from the prior available census, in percentage points |
+| `geo` | Geography key shared by both inputs. `NZ` uses the published national medians. |
+| `year` | Census year shared by both inputs |
+| `weekly_rent_nzd` | Median weekly rent for renting households, nominal NZD |
+| `annual_income_nzd` | Median annual total household income across tenures, nominal NZD |
+| `rent_income_ratio` | Median weekly rent × 52 ÷ median annual household income |
+| `change_pp` | Change from the prior available observation in the same geography, in percentage points |
+| `prior_year` | Census year used for the preceding comparison |
 
-The denominator covers households across tenures. The ratio compares two published medians and cannot estimate the share of renter households experiencing housing stress. Both series are indexed by census year. Income has a 12-month reference period and rent describes rents around the census. Match regional boundaries before adding region-year records. Never aggregate regional medians to construct national medians.
-
-The SQL model enforces unique keys and positive values. The build rejects unmatched geography-years. R calculates within-geography changes and independently checks the ratio.
-
-Open the [native Power BI project](powerbi/NZ%20Rental%20Affordability.pbip) in Desktop or follow the [report guide](powerbi/README.md). See the [policy brief](POLICY-BRIEF.md), [Power BI setup](powerbi/README.md) and [dashboard preview](results/preview.svg).
+Rent describes rents around the census. Income covers the 12 months ending 31 March of the census year. The ratio compares two published medians from different populations. It cannot estimate actual renter burden, causal effects or current market conditions. Regional coverage is limited to Auckland and Wellington in 2023. To extend coverage, match census years and boundaries, preserve missing observations, and use the separately published national value.
