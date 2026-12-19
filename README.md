@@ -4,7 +4,9 @@ A reproducible census benchmark for housing analysts. Compare what renting house
 
 [Download the Power BI report (.pbix)](powerbi/NZ%20Rental%20Affordability.pbix) · [Open the editable project (.pbip)](powerbi/NZ%20Rental%20Affordability.pbip) · [Desktop QA and acceptance evidence](powerbi/QA.md)
 
-<!-- DASHBOARD -->
+![New Zealand rent-to-income benchmark across three censuses and a comparison of Auckland and Wellington](docs/dashboard.png)
+
+*Web dashboard preview from the published aggregates. [Open the HTML source](docs/dashboard.html) or download the Power BI file above for interactive filtering.*
 
 ## Findings
 
@@ -56,3 +58,7 @@ The inputs are published Stats NZ census medians. Stats NZ content is generally 
 | `prior_year` | Census year used for the preceding comparison |
 
 Rent describes rents around the census. Income covers the 12 months ending 31 March of the census year. The ratio compares two published medians from different populations. It cannot estimate actual renter burden, causal effects or current market conditions. Regional coverage is limited to Auckland and Wellington in 2023. To extend coverage, match census years and boundaries, preserve missing observations, and use the separately published national value.
+
+## Rebuild the web preview
+
+Run `python docs/build_dashboard.py` from the repository root with Python 3.10 or later. The script reads the published CSV files and writes a self-contained HTML dashboard. Open `docs/dashboard.html` locally at 1280 × 700 and capture the viewport as `docs/dashboard.png` after updating the data. Review the date range and annotations when extending the snapshot.
