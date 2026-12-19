@@ -4,9 +4,9 @@ A reproducible census benchmark for housing analysts. Compare what renting house
 
 [Download the Power BI report (.pbix)](powerbi/NZ%20Rental%20Affordability.pbix) · [Open the editable project (.pbip)](powerbi/NZ%20Rental%20Affordability.pbip) · [Desktop QA and acceptance evidence](powerbi/QA.md)
 
-![New Zealand rent-to-income benchmark across three censuses and a comparison of Auckland and Wellington](docs/dashboard.png)
+![Power BI rental affordability report with the national trend, a 2023 comparison and all five census observations](docs/powerbi-rentals.png)
 
-*Web dashboard preview from the published aggregates. [Open the HTML source](docs/dashboard.html) or download the Power BI file above for interactive filtering.*
+*Power BI Desktop · Rental affordability.* Select the **Auckland** bar in the report to see how NZ$540 in median weekly rent and NZ$116,800 in median annual household income produce a 24.0% benchmark. Clear the selection to restore all five observations.
 
 ## Findings
 
@@ -60,5 +60,7 @@ The inputs are published Stats NZ census medians. Stats NZ content is generally 
 Rent describes rents around the census. Income covers the 12 months ending 31 March of the census year. The ratio compares two published medians from different populations. It cannot estimate actual renter burden, causal effects or current market conditions. Regional coverage is limited to Auckland and Wellington in 2023. To extend coverage, match census years and boundaries, preserve missing observations, and use the separately published national value.
 
 ## Rebuild the web preview
+
+The [web dashboard](docs/dashboard.html) and its [static preview](docs/dashboard.png) use the same published aggregates. The report images above come directly from Power BI Desktop via PDF export.
 
 Run `python docs/build_dashboard.py` from the repository root with Python 3.10 or later. The script reads the published CSV files and writes a self-contained HTML dashboard. Open `docs/dashboard.html` locally at 1280 × 700 and capture the viewport as `docs/dashboard.png` after updating the data. Review the date range and annotations when extending the snapshot.
