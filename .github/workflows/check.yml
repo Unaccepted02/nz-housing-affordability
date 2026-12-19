@@ -16,3 +16,5 @@ jobs:
       - run: python -B -m unittest discover -s tests
       - run: Rscript analyse.R results
       - run: git diff --exit-code -- results/changes.csv
+      - run: python -m pip install jsonschema
+      - run: python powerbi/sync_snapshot.py --check --schemas

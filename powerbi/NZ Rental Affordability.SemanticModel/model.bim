@@ -1,0 +1,80 @@
+{
+  "name": "NZ Rental Affordability",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "sourceQueryCulture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Affordability",
+        "description": "Published Stats NZ census medians, one record per geography and census year.",
+        "columns": [
+          {
+            "name": "Geography",
+            "sourceColumn": "Geography",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Census year",
+            "sourceColumn": "Census year",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weekly rent NZD",
+            "sourceColumn": "Weekly rent NZD",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Annual household income NZD",
+            "sourceColumn": "Annual household income NZD",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Rent to income ratio",
+            "expression": "DIVIDE(52 * [Median weekly rent], [Median annual household income])",
+            "formatString": "0.0%",
+            "description": "Ratio of published medians for one geography and census year."
+          },
+          {
+            "name": "Median weekly rent",
+            "expression": "IF(COUNTROWS('Affordability') = 1, SELECTEDVALUE('Affordability'[Weekly rent NZD]))",
+            "formatString": "\"$\"#,0",
+            "description": "Returns a published median only when one observation is in context."
+          },
+          {
+            "name": "Median annual household income",
+            "expression": "IF(COUNTROWS('Affordability') = 1, SELECTEDVALUE('Affordability'[Annual household income NZD]))",
+            "formatString": "\"$\"#,0",
+            "description": "Returns a published median only when one observation is in context."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Affordability",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = #table(type table [Geography = text, #\"Census year\" = text, #\"Weekly rent NZD\" = Int64.Type, #\"Annual household income NZD\" = Int64.Type], {",
+                "        {\"Auckland\", \"2023\", 540, 116800},\n        {\"New Zealand\", \"2013\", 280, 63800},\n        {\"New Zealand\", \"2018\", 340, 75700},\n        {\"New Zealand\", \"2023\", 450, 97000},\n        {\"Wellington\", \"2023\", 500, 114500}",
+                "    })",
+                "in",
+                "    Rows"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

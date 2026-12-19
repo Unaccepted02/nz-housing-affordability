@@ -35,4 +35,4 @@ The denominator covers households across tenures. The ratio compares two publish
 
 The SQL model enforces unique keys and positive values. The build rejects unmatched geography-years. R calculates within-geography changes and independently checks the ratio.
 
-See the [policy brief](POLICY-BRIEF.md), [Power BI setup](powerbi/README.md) and [dashboard preview](results/preview.svg).
+Open the [native Power BI project](powerbi/NZ%20Rental%20Affordability.pbip) in Desktop or follow the [report guide](powerbi/README.md). See the [policy brief](POLICY-BRIEF.md), [Power BI setup](powerbi/README.md) and [dashboard preview](results/preview.svg).
