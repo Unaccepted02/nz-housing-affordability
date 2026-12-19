@@ -1,5 +1,12 @@
 [
   {
+    "geo": "Auckland",
+    "year": 2023,
+    "weekly_rent_nzd": 540.0,
+    "annual_income_nzd": 116800.0,
+    "rent_income_ratio": 0.2404109589041096
+  },
+  {
     "geo": "NZ",
     "year": 2013,
     "weekly_rent_nzd": 280.0,
@@ -19,5 +26,12 @@
     "weekly_rent_nzd": 450.0,
     "annual_income_nzd": 97000.0,
     "rent_income_ratio": 0.24123711340206186
+  },
+  {
+    "geo": "Wellington",
+    "year": 2023,
+    "weekly_rent_nzd": 500.0,
+    "annual_income_nzd": 114500.0,
+    "rent_income_ratio": 0.22707423580786026
   }
 ]

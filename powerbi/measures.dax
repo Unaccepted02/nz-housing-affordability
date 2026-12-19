@@ -1,0 +1,8 @@
+Rent to income ratio =
+IF(
+    COUNTROWS(Affordability) = 1,
+    DIVIDE(
+        52 * SELECTEDVALUE(Affordability[weekly_rent_nzd]),
+        SELECTEDVALUE(Affordability[annual_income_nzd])
+    )
+)

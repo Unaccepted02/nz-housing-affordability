@@ -1,6 +1,6 @@
 # New Zealand rental affordability
 
-Compare annualised median weekly rent with median annual household income. The first release covers New Zealand nationally at the 2013, 2018 and 2023 censuses.
+Compare annualised median weekly rent with median annual household income. The benchmark covers New Zealand nationally at the 2013, 2018 and 2023 censuses and compares Auckland and Wellington regional council areas in 2023. The policy brief explains the findings and limitations.
 
 ## Reproduce
 
@@ -15,6 +15,8 @@ Python 3.11+ with SQLite 3.37+ and base R 4.4 are sufficient. Run commands from 
 | NZ | 2013 | 280 | 63800 |
 | NZ | 2018 | 340 | 75700 |
 | NZ | 2023 | 450 | 97000 |
+| Auckland | 2023 | 540 | 116800 |
+| Wellington | 2023 | 500 | 114500 |
 
 Sources are Stats NZ's [census housing release](https://www.stats.govt.nz/information-releases/2023-census-population-dwelling-and-housing-highlights/) and [census household release](https://www.stats.govt.nz/information-releases/2023-census-household-family-and-extended-family-highlights/). Stats NZ content is generally available under [CC BY 4.0](https://www.stats.govt.nz/copyright/). Attribute Stats NZ and identify derived calculations separately.
 
@@ -32,3 +34,5 @@ Sources are Stats NZ's [census housing release](https://www.stats.govt.nz/inform
 The denominator covers households across tenures. The ratio compares two published medians and cannot estimate the share of renter households experiencing housing stress. Both series are indexed by census year. Income has a 12-month reference period and rent describes rents around the census. Match regional boundaries before adding region-year records. Never aggregate regional medians to construct national medians.
 
 The SQL model enforces unique keys and positive values. The build rejects unmatched geography-years. R calculates within-geography changes and independently checks the ratio.
+
+See the [policy brief](POLICY-BRIEF.md), [Power BI setup](powerbi/README.md) and [dashboard preview](results/preview.svg).
