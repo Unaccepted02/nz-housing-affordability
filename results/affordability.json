@@ -1,0 +1,23 @@
+[
+  {
+    "geo": "NZ",
+    "year": 2013,
+    "weekly_rent_nzd": 280.0,
+    "annual_income_nzd": 63800.0,
+    "rent_income_ratio": 0.22821316614420062
+  },
+  {
+    "geo": "NZ",
+    "year": 2018,
+    "weekly_rent_nzd": 340.0,
+    "annual_income_nzd": 75700.0,
+    "rent_income_ratio": 0.23355350066050198
+  },
+  {
+    "geo": "NZ",
+    "year": 2023,
+    "weekly_rent_nzd": 450.0,
+    "annual_income_nzd": 97000.0,
+    "rent_income_ratio": 0.24123711340206186
+  }
+]
